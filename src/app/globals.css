@@ -1,0 +1,162 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap');
+
+.custom-cursor::after {
+	content: "|";
+	color: var(--ifm-color-primary);
+	font-weight: bolder;
+	animation: blink 1s infinite step-start;
+}
+
+@keyframes blink {
+	50% {
+		opacity: 0;
+	}
+}
+
+@layer utilities {
+	.text-balance {
+		text-wrap: balance;
+	}
+    
+    .glass {
+        @apply bg-white/70 dark:bg-slate-900/70 backdrop-blur-md border border-white/20 dark:border-white/10;
+    }
+
+    .scrollbar-hide {
+        -ms-overflow-style: none;
+        scrollbar-width: none;
+    }
+    .scrollbar-hide::-webkit-scrollbar {
+        display: none;
+    }
+}
+
+@layer base {
+	:root {
+        /* Emerald Palette - Branding */
+        --ifm-color-primary: #10b981;
+        --ifm-color-primary-dark: #059669;
+        --ifm-color-primary-darker: #047857;
+        --ifm-color-primary-darkest: #064e3b;
+        --ifm-color-primary-light: #34d399;
+        --ifm-color-primary-lighter: #6ee7b7;
+        --ifm-color-primary-lightest: #a7f3d0;
+
+        /* Typography */
+        --ifm-font-family-base: 'Outfit', sans-serif;
+        --ifm-font-family-monospace: 'JetBrains Mono', monospace;
+        --ifm-heading-font-family: 'Outfit', sans-serif;
+
+        /* Layout */
+        --ifm-navbar-height: 80px; /* Increased slightly for premium feel */
+        --ifm-background-color: #ffffff;
+        --ifm-footer-background-color: #f8fafc;
+        --text-color: #1e293b; /* slate-800 for better readability on light */
+        --text-muted: #64748b;
+
+        /* Custom Highlights */
+        --highlight-bg: rgba(16, 185, 129, 0.1);
+        --highlight-text: #065f46;
+        
+        /* Default generic properties to keep compatibility with UI components */
+        --background: 0 0% 100%;
+		--foreground: 222.2 84% 4.9%;
+		--card: 0 0% 100%;
+		--card-foreground: 222.2 84% 4.9%;
+		--popover: 0 0% 100%;
+		--popover-foreground: 222.2 84% 4.9%;
+		--primary: 222.2 47.4% 11.2%;
+		--primary-foreground: 210 40% 98%;
+		--secondary: 210 40% 96.1%;
+		--secondary-foreground: 222.2 47.4% 11.2%;
+		--muted: 210 40% 96.1%;
+		--muted-foreground: 215.4 16.3% 46.9%;
+		--accent: 160 84% 39%; /* Emerald */
+		--accent-foreground: 210 40% 98%;
+		--destructive: 0 84.2% 60.2%;
+		--destructive-foreground: 210 40% 98%;
+		--border: 214.3 31.8% 91.4%;
+		--input: 214.3 31.8% 91.4%;
+		--ring: 160 84% 39%; /* Emerald */
+		--radius: 0.5rem;
+	}
+    
+	.dark {
+        /* Deep Slate overrides */
+        --ifm-background-color: #0f172a;
+        --ifm-navbar-background-color: rgba(15, 23, 42, 0.8);
+        --ifm-footer-background-color: #0d121f;
+        --text-color: #f8fafc;
+        --text-muted: #94a3b8;
+
+        /* Emerald overrides for dark mode */
+        --ifm-color-primary: #10b981;
+        --ifm-color-primary-dark: #34d399;
+        --ifm-color-primary-darker: #6ee7b7;
+        --ifm-color-primary-darkest: #a7f3d0;
+
+        /* Custom Highlights - Dark */
+        --highlight-bg: rgba(16, 185, 129, 0.2);
+        --highlight-text: #10b981;
+
+        /* Radix primitives compatibility */
+		--background: 222.2 84% 4.9%;
+		--foreground: 210 40% 98%;
+		--card: 222.2 84% 4.9%;
+		--card-foreground: 210 40% 98%;
+		--popover: 222.2 84% 4.9%;
+		--popover-foreground: 210 40% 98%;
+		--primary: 210 40% 98%;
+		--primary-foreground: 222.2 47.4% 11.2%;
+		--secondary: 217.2 32.6% 17.5%;
+		--secondary-foreground: 210 40% 98%;
+		--muted: 217.2 32.6% 17.5%;
+		--muted-foreground: 215 20.2% 65.1%;
+		--accent: 160 84% 39%;
+		--accent-foreground: 210 40% 98%;
+		--destructive: 0 62.8% 30.6%;
+		--destructive-foreground: 210 40% 98%;
+		--border: 217.2 32.6% 17.5%;
+		--input: 217.2 32.6% 17.5%;
+		--ring: 160 84% 39%;
+	}
+}
+
+@layer base {
+	* {
+		@apply border-border;
+	}
+    html {
+        scroll-behavior: smooth;
+    }
+	body {
+		@apply bg-[var(--ifm-background-color)] text-[var(--text-color)] leading-relaxed transition-colors duration-300;
+        font-family: var(--ifm-font-family-base);
+	}
+	h1, h2, h3, h4, h5, h6 {
+		font-family: var(--ifm-heading-font-family);
+	}
+	.h1 {
+		@apply text-[40px] md:text-[56px] xl:text-[72px] leading-[1.1] font-bold;
+	}
+	.h2 {
+		@apply text-[32px] md:text-[40px] xl:text-[48px] leading-[1.2] font-semibold;
+	}
+	.h3 {
+		@apply text-[24px] md:text-[28px] xl:text-[32px] leading-[1.3] font-medium;
+	}
+    
+    /* Hide native scrollbar for cleaner look */
+    ::-webkit-scrollbar {
+        display: none;
+        width: 0;
+    }
+    * {
+        -ms-overflow-style: none; /* IE and Edge */
+        scrollbar-width: none; /* Firefox */
+    }
+}
