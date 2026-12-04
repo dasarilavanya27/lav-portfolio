@@ -9,7 +9,7 @@ import Image from "next/image";
 
 import SocialHandle from "@/components/SocialHandle";
 import { Button } from "@/components/ui/button";
-import { profile, resumeDriveLink, heroTitles } from "@/data/data";
+import { metrics, profile, resumeDriveLink, heroTitles } from "@/data/data";
 
 const HeroSection = () => {
 	const typeAnimationSequence = [
@@ -46,7 +46,7 @@ const HeroSection = () => {
                             initial={{ opacity: 0 }}
                             animate={{ opacity: 1 }}
                             transition={{ delay: 0.5, duration: 1 }}
-                            className="mb-8 text-xl sm:text-2xl md:text-3xl font-medium text-muted-foreground h-[40px]"
+                            className="mb-6 min-h-[44px] text-xl font-bold text-accent sm:text-2xl md:text-3xl"
                         >
                             <TypeAnimation
                                 preRenderFirstString
@@ -54,7 +54,7 @@ const HeroSection = () => {
                                 speed={50}
                                 deletionSpeed={30}
                                 repeat={Infinity}
-                                className="custom-cursor font-mono"
+                                className="custom-cursor font-sans"
                             />
                         </motion.div>
 
@@ -66,6 +66,27 @@ const HeroSection = () => {
                         >
                             {profile.summary}
                         </motion.p>
+
+                        <motion.div
+                            initial={{ opacity: 0, y: 20 }}
+                            animate={{ opacity: 1, y: 0 }}
+                            transition={{ delay: 0.95, duration: 0.8 }}
+                            className="mb-8 grid w-full max-w-[600px] grid-cols-1 overflow-hidden rounded-2xl border border-black/10 bg-white/80 text-left shadow-sm backdrop-blur dark:border-white/10 dark:bg-white/[0.04] sm:grid-cols-3"
+                        >
+                            {metrics.map((metric, index) => (
+                                <div
+                                    key={metric.label}
+                                    className={`px-5 py-4 sm:px-4 md:px-5 ${index > 0 ? "border-t border-black/10 dark:border-white/10 sm:border-l sm:border-t-0" : ""}`}
+                                >
+                                    <p className="text-2xl font-bold tracking-tight text-foreground md:text-3xl">
+                                        {metric.value}
+                                    </p>
+                                    <p className="mt-1 text-xs leading-relaxed text-muted-foreground md:text-sm">
+                                        {metric.label}
+                                    </p>
+                                </div>
+                            ))}
+                        </motion.div>
 
                         <motion.div
                             initial={{ opacity: 0, y: 20 }}
