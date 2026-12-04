@@ -34,7 +34,7 @@ export const metrics = [
 ];
 
 export const resumeDriveLink = "/Dasari_Lavanya__resume.pdf";
-export const heroTitles = [profile.title];
+export const heroTitles = ["Full Stack Engineer", "AI Engineer"];
 
 export const socialHandles = {
 	Github: { icon: <FaGithub />, url: "" },
