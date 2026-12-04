@@ -24,7 +24,7 @@ export const profile = {
 	linkedin: "https://linkedin.com/in/lavanyadasari",
 	leetcode: "https://leetcode.com/u/Lavanyadasari27/",
 	summary:
-		"Full Stack Software Engineer with 3 years of experience building scalable production applications using React, TypeScript, Node.js, and AWS. Experienced in end-to-end feature development, REST API design, backend services, OAuth 2.0 integrations, relational databases, and CI/CD pipelines. Strong foundation in system design, SOLID principles, design patterns, data structures, and TDD, with a focus on performance, reliability, and delivering production-ready solutions.",
+		"I build full-stack products that scale—from secure publishing used by 187K+ people to real-time delivery for 10,000 concurrent users and AI screening cut from 72 hours to 5 minutes.",
 };
 
 export const metrics = [
@@ -37,7 +37,7 @@ export const resumeDriveLink = "/Dasari_Lavanya__resume.pdf";
 export const heroTitles = ["Full Stack Engineer", "AI Engineer"];
 
 export const socialHandles = {
-	Github: { icon: <FaGithub />, url: "" },
+	Github: { icon: <FaGithub />, url: "https://github.com/dasarilavanya27" },
 	LinkedIn: { icon: <FaLinkedinIn />, url: profile.linkedin },
 	Google: { icon: <FaGoogle />, url: `mailto:${profile.email}` },
 	Medium: { icon: <FaCode />, url: "" },
