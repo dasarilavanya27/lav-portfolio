@@ -63,6 +63,16 @@ export const educationData: TEducation[] = [
 		icon: <FaGraduationCap />,
 	},
 	{
+		degree: "Pre-University Course – MPC",
+		institution: "Rajiv Gandhi University of Knowledge Technologies, Basar",
+		link: "https://www.rgukt.ac.in/",
+		year: "2017 – 2019",
+		description:
+			"My Pre-University Course provided a strong foundation, igniting my passion for technology in engineering.",
+		coursework: [],
+		icon: <FaGraduationCap />,
+	},
+	{
 		degree: "High School – CBSE",
 		institution: "Atomic Energy Central School, Manuguru",
 		link: "https://aecsmanuguru.edu.in/",
@@ -124,6 +134,15 @@ export const experienceData: TExperience[] = [
 				description: [
 					"Built a RAG-based RPL evaluation platform using Python, FastAPI, Amazon Bedrock, Claude and PostgreSQL/pgvector, ingesting 2K+ VET Australian training packages and achieving 87% top-3 matching accuracy with embedding-based semantic search.",
 					"Automated screening workflows through a full-stack portal, reducing turnaround from 72 hours to under 5 minutes.",
+				],
+			},
+			{
+				name: "Impact Obesity – Prospero Health",
+				logo: "",
+				tools: ["React Native", "TypeScript", "Node.js", "Prisma"],
+				description: [
+					"Developed healthcare mobile features using React Native and TypeScript, including a Food Journal for weekly tracking and a dynamic Hydration Tracker with personalized water intake calculations.",
+					"Engineered a reusable DonutChart component to eliminate code duplication, backed by robust Node.js and Prisma API integrations for reliable data retrieval.",
 				],
 			},
 		],
