@@ -49,7 +49,7 @@ export const educationData: TEducation[] = [
 	{
 		degree: "Bachelor of Technology in Civil Engineering | CGPA: 8 / 10",
 		institution: "Rajiv Gandhi University of Knowledge Technologies, Basar",
-		link: "",
+		link: "https://www.rgukt.ac.in/",
 		year: "June 2019 – June 2023",
 		description: "",
 		coursework: [
@@ -76,7 +76,7 @@ export const educationData: TEducation[] = [
 		degree: "High School – CBSE",
 		institution: "Atomic Energy Central School, Manuguru",
 		link: "https://aecsmanuguru.edu.in/",
-		year: "",
+		year: "2007 – 2017",
 		description:
 			"My schooling under the CBSE curriculum built a strong academic foundation and encouraged holistic development through extracurricular activities.",
 		coursework: [],
@@ -190,7 +190,7 @@ export const skillsData: SkillCategory[] = [
 	},
 	{
 		category: "Backend",
-		skills: [skill("Node.js", "devicon:nodejs"), skill("NestJS", "devicon:nestjs"), skill("Express.js", "devicon:express"), skill("GraphQL", "devicon:graphql"), skill("REST APIs", "mdi:api"), skill("Microservices", "carbon:cloud-services"), skill("Distributed Systems", "carbon:network-3"), skill("OAuth 2.0", "mdi:shield-key")],
+		skills: [skill("Node.js", "devicon:nodejs"), skill("NestJS", "devicon:nestjs"), skill("Express.js", "mdi:server"), skill("GraphQL", "simple-icons:graphql"), skill("REST APIs", "mdi:api"), skill("Microservices", "carbon:cloud-services"), skill("Distributed Systems", "carbon:network-3"), skill("OAuth 2.0", "mdi:shield-key")],
 	},
 	{
 		category: "Cloud & DevOps",
@@ -202,7 +202,7 @@ export const skillsData: SkillCategory[] = [
 	},
 	{
 			category: "GenAI & Tools",
-			skills: [skill("RAG", "carbon:machine-learning-model"), skill("LangChain", "simple-icons:langchain"), skill("Vector Search", "carbon:vector-search"), skill("Embeddings", "carbon:vector-search"), skill("Claude", "simple-icons:claude"), skill("Jira MCP", "hugeicons:api"), skill("Stripe", "simple-icons:stripe"), skill("Jest", "devicon:jest"), skill("TDD", "mdi:test-tube"), skill("System Design", "carbon:architecture")],
+			skills: [skill("RAG", "carbon:machine-learning-model"), skill("LangChain", "simple-icons:langchain"), skill("Vector Search", "uis:vector-square"), skill("Embeddings", "mdi:layers-outline"), skill("Claude", "simple-icons:claude"), skill("Jira MCP", "hugeicons:api"), skill("Stripe", "simple-icons:stripe"), skill("Jest", "mdi:flask"), skill("TDD", "mdi:test-tube"), skill("System Design", "mdi:sitemap")],
 	},
 ];
 

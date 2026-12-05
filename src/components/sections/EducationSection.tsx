@@ -17,12 +17,17 @@ const EducationCard = ({
 }) => {
     const { degree, institution, link, year, description, coursework, icon } =
         education;
+    const institutionParts = institution.match(/^(.*\s)([^,\s]+\s+[^,\s]+),\s*(.+)$/);
+    const institutionPrefix = institutionParts?.[1] ?? "";
+    const institutionTail = institutionParts
+        ? `${institutionParts[2]}, ${institutionParts[3]}`
+        : institution;
 
     return (
         <div
             className={`glass p-8 rounded-2xl h-full border border-black/5 dark:border-white/5 transition-all hover:border-accent/30 ${isFeatured ? "bg-gradient-to-br from-secondary/40 to-transparent" : ""}`}
         >
-            <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
+            <div className="flex flex-col md:flex-row md:items-start justify-between gap-4 mb-6">
                 <div className="flex items-center gap-4">
                     <div className="w-12 h-12 rounded-xl bg-accent/10 text-accent flex items-center justify-center text-2xl flex-shrink-0">
                         {icon}
@@ -31,22 +36,27 @@ const EducationCard = ({
                         <h3 className="text-2xl font-bold font-sans">
                             {degree}
                         </h3>
-                        <div className="flex items-center gap-2 mt-1">
-                            <span className="text-lg text-foreground/80">
-                                {institution}
+                        <div className="mt-1 text-lg text-foreground/80">
+                            {institutionPrefix}
+                            <span className="inline-flex items-center gap-2 whitespace-nowrap">
+                                {institutionTail}
+                                {link && (
+                                    <Link href={link} passHref legacyBehavior>
+                                        <a
+                                            target="_blank"
+                                            rel="noopener noreferrer"
+                                            aria-label={`Visit ${institution}`}
+                                            className="text-accent transition-colors hover:text-accent-hover"
+                                        >
+                                            <FaExternalLinkAlt size={12} />
+                                        </a>
+                                    </Link>
+                                )}
                             </span>
-                            {link && <Link href={link} passHref legacyBehavior>
-                                <a
-                                    target="_blank"
-                                    className="text-accent hover:text-white transition-colors"
-                                >
-                                    <FaExternalLinkAlt size={12} />
-                                </a>
-                            </Link>}
                         </div>
                     </div>
                 </div>
-                {year && <div className="inline-flex self-start md:self-auto items-center px-4 py-2 rounded-full bg-accent text-white font-mono text-sm font-semibold whitespace-nowrap">
+                {year && <div className="inline-flex self-start items-center px-4 py-2 rounded-full bg-accent text-white font-mono text-sm font-semibold whitespace-nowrap">
                     {year}
                 </div>}
             </div>
@@ -64,7 +74,7 @@ const EducationCard = ({
                         {coursework.map((course, idx) => (
                             <span
                                 key={idx}
-                                className="font-mono text-xs text-accent px-2 py-1 bg-accent/10 rounded border border-accent/20"
+                                className="font-mono text-sm text-accent px-2 py-1 bg-accent/10 rounded border border-accent/20"
                             >
                                 {course}
                             </span>
