@@ -8,14 +8,16 @@ import { ChevronDown, ExternalLink, Calendar, Briefcase } from "lucide-react";
 import { experienceData } from "@/data/data";
 import { TExperience } from "@/types/types";
 
-const ExperienceCard = ({ exp, index, isExpanded, onToggle }: {
+const ExperienceCard = ({ exp, index, isExpanded, onToggle, setCardRef }: {
 	exp: TExperience;
 	index: number;
 	isExpanded: boolean;
-	onToggle: () => void;
+	onToggle: (header: HTMLButtonElement) => void;
+	setCardRef: (node: HTMLDivElement | null) => void;
 }) => {
 	return (
         <motion.div
+            ref={setCardRef}
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "-60px" }}
@@ -36,7 +38,7 @@ const ExperienceCard = ({ exp, index, isExpanded, onToggle }: {
 
                 {/* Header — always visible, clickable to expand */}
                 <button
-                    onClick={onToggle}
+                    onClick={(event) => onToggle(event.currentTarget)}
                     className="w-full text-left p-6 md:p-8 focus:outline-none"
                 >
                     <div className="flex flex-col md:flex-row md:items-center gap-4 md:gap-6">
@@ -211,10 +213,33 @@ const ExperienceCard = ({ exp, index, isExpanded, onToggle }: {
 };
 
 const ExperienceSection = () => {
-	const [expandedIndex, setExpandedIndex] = useState<number | null>(0); // First card expanded by default
+	const [expandedIndex, setExpandedIndex] = useState<number>(0); // Keep one experience open by default
+	const cardRefs = React.useRef<Array<HTMLDivElement | null>>([]);
+	const scrollTimer = React.useRef<ReturnType<typeof setTimeout> | null>(null);
 
-	const handleToggle = (index: number) => {
-		setExpandedIndex(expandedIndex === index ? null : index);
+	const handleToggle = (index: number, clickedHeader: HTMLButtonElement) => {
+		if (scrollTimer.current) {
+			clearTimeout(scrollTimer.current);
+			scrollTimer.current = null;
+		}
+
+		// Keep one card open at all times; clicking the active card does not close it.
+		if (expandedIndex === index) return;
+
+		const selectedCard = cardRefs.current[index];
+		const previousTop = selectedCard?.getBoundingClientRect().top ?? clickedHeader.getBoundingClientRect().top;
+		setExpandedIndex(index);
+
+		// The outgoing panel changes the page height. Compensate for that shift so
+		// the selected card stays at the same viewport position after the animation.
+		scrollTimer.current = setTimeout(() => {
+			scrollTimer.current = null;
+			const currentTop = cardRefs.current[index]?.getBoundingClientRect().top;
+			if (currentTop === undefined) return;
+
+			const scrollAdjustment = currentTop - previousTop;
+			if (Math.abs(scrollAdjustment) > 1) window.scrollBy(0, scrollAdjustment);
+		}, 350);
 	};
 
 	return (
@@ -240,7 +265,8 @@ const ExperienceSection = () => {
 							exp={exp}
 							index={index}
 							isExpanded={expandedIndex === index}
-							onToggle={() => handleToggle(index)}
+							onToggle={(header) => handleToggle(index, header)}
+							setCardRef={(node) => { cardRefs.current[index] = node; }}
 						/>
 					))}
 				</div>
