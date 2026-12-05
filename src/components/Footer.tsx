@@ -17,12 +17,12 @@ const Footer = () => {
                         <h2 className="text-2xl font-bold font-sans tracking-tight mb-2">
                             {profile.name}<span className="text-accent">.</span>
                         </h2>
-                        <p className="text-muted-foreground text-sm text-center md:text-left max-w-sm leading-relaxed">
+                        <p className="text-muted-foreground text-base text-center md:text-left max-w-sm leading-relaxed">
                             {profile.summary}
                         </p>
                     </div>
 
-                    <div className="grid grid-cols-2 gap-x-12 gap-y-4 text-muted-foreground text-sm font-medium">
+                    <div className="grid grid-cols-2 gap-x-12 gap-y-4 text-muted-foreground text-base font-medium">
                         <a
                             href={socialHandles.LinkedIn.url || "#"}
                             target="_blank"
@@ -66,7 +66,7 @@ const Footer = () => {
                     </div>
                 </div>
 
-                <div className="border-t border-white/10 mt-8 pt-8 flex justify-center items-center text-sm text-muted-foreground">
+                <div className="border-t border-white/10 mt-8 pt-8 flex justify-center items-center text-base text-muted-foreground">
                     <p>
                         &copy; {currentYear}{" "}
                         <a

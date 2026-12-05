@@ -26,7 +26,7 @@ const ProjectCard: React.FC<ProjectCardProps> = ({ project }) => {
 				width={800}
 				height={600}
 				className="w-full h-auto object-cover rounded-lg mb-6"
-			/> : <div className="mb-6 flex h-56 items-center justify-center rounded-lg bg-gradient-to-br from-emerald-500/25 via-slate-900 to-teal-400/20"><span className="text-6xl font-bold text-white/80">C</span></div>}
+			/> : <div className="mb-6 flex h-56 items-center justify-center rounded-lg bg-gradient-to-br from-violet-400/25 via-[#f2eefa] dark:via-[#211e2b] to-purple-300/25 dark:to-purple-300/20"><span className="text-6xl font-bold text-white/80">C</span></div>}
 			<h3 className="h3 mb-4">{title}</h3>
 			<p className="text-white/60 mb-4">{description}</p>
 			<div className="flex flex-wrap gap-3 mb-4">

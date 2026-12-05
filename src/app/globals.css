@@ -26,6 +26,14 @@
         @apply bg-white/70 dark:bg-slate-900/70 backdrop-blur-md border border-white/20 dark:border-white/10;
     }
 
+    .glass {
+        background-color: rgb(255 255 255 / 82%);
+    }
+
+    .dark .glass {
+        background-color: rgb(33 30 43 / 78%);
+    }
+
     .scrollbar-hide {
         -ms-overflow-style: none;
         scrollbar-width: none;
@@ -37,14 +45,14 @@
 
 @layer base {
 	:root {
-        /* Emerald Palette - Branding */
-        --ifm-color-primary: #10b981;
-        --ifm-color-primary-dark: #059669;
-        --ifm-color-primary-darker: #047857;
-        --ifm-color-primary-darkest: #064e3b;
-        --ifm-color-primary-light: #34d399;
-        --ifm-color-primary-lighter: #6ee7b7;
-        --ifm-color-primary-lightest: #a7f3d0;
+        /* Lavender palette for light mode */
+        --ifm-color-primary: #7656d6;
+        --ifm-color-primary-dark: #6040b8;
+        --ifm-color-primary-darker: #5337a7;
+        --ifm-color-primary-darkest: #402a82;
+        --ifm-color-primary-light: #8d72e2;
+        --ifm-color-primary-lighter: #aa96ec;
+        --ifm-color-primary-lightest: #d4c8f5;
 
         /* Typography */
         --ifm-font-family-base: 'Outfit', sans-serif;
@@ -53,14 +61,14 @@
 
         /* Layout */
         --ifm-navbar-height: 80px; /* Increased slightly for premium feel */
-        --ifm-background-color: #ffffff;
-        --ifm-footer-background-color: #f8fafc;
+        --ifm-background-color: #faf8ff;
+        --ifm-footer-background-color: #f2eefa;
         --text-color: #1e293b; /* slate-800 for better readability on light */
-        --text-muted: #64748b;
+        --text-muted: #686276;
 
         /* Custom Highlights */
-        --highlight-bg: rgba(16, 185, 129, 0.1);
-        --highlight-text: #065f46;
+        --highlight-bg: rgba(118, 86, 214, 0.1);
+        --highlight-text: #6040b8;
         
         /* Default generic properties to keep compatibility with UI components */
         --background: 0 0% 100%;
@@ -75,54 +83,54 @@
 		--secondary-foreground: 222.2 47.4% 11.2%;
 		--muted: 210 40% 96.1%;
 		--muted-foreground: 215.4 16.3% 46.9%;
-		--accent: 160 84% 39%; /* Emerald */
+		--accent: 255 62% 59%; /* Lavender */
 		--accent-foreground: 210 40% 98%;
 		--destructive: 0 84.2% 60.2%;
 		--destructive-foreground: 210 40% 98%;
 		--border: 214.3 31.8% 91.4%;
 		--input: 214.3 31.8% 91.4%;
-		--ring: 160 84% 39%; /* Emerald */
+		--ring: 255 62% 59%; /* Lavender */
 		--radius: 0.5rem;
 	}
     
 	.dark {
-        /* Deep Slate overrides */
-        --ifm-background-color: #0f172a;
-        --ifm-navbar-background-color: rgba(15, 23, 42, 0.8);
-        --ifm-footer-background-color: #0d121f;
-        --text-color: #f8fafc;
-        --text-muted: #94a3b8;
+        /* Warm charcoal and lavender palette */
+        --ifm-background-color: #17151f;
+        --ifm-card-background: #211e2b;
+        --ifm-navbar-background-color: rgba(23, 21, 31, 0.88);
+        --ifm-footer-background-color: #14121b;
+        --text-color: #f5f2fa;
+        --text-muted: #aaa4b8;
 
-        /* Emerald overrides for dark mode */
-        --ifm-color-primary: #10b981;
-        --ifm-color-primary-dark: #34d399;
-        --ifm-color-primary-darker: #6ee7b7;
-        --ifm-color-primary-darkest: #a7f3d0;
+        --ifm-color-primary: #b69cff;
+        --ifm-color-primary-dark: #a88af5;
+        --ifm-color-primary-darker: #c8b8ff;
+        --ifm-color-primary-darkest: #ded4ff;
 
         /* Custom Highlights - Dark */
-        --highlight-bg: rgba(16, 185, 129, 0.2);
-        --highlight-text: #10b981;
+        --highlight-bg: rgba(182, 156, 255, 0.16);
+        --highlight-text: #c8b8ff;
 
         /* Radix primitives compatibility */
-		--background: 222.2 84% 4.9%;
-		--foreground: 210 40% 98%;
-		--card: 222.2 84% 4.9%;
-		--card-foreground: 210 40% 98%;
-		--popover: 222.2 84% 4.9%;
-		--popover-foreground: 210 40% 98%;
-		--primary: 210 40% 98%;
-		--primary-foreground: 222.2 47.4% 11.2%;
-		--secondary: 217.2 32.6% 17.5%;
-		--secondary-foreground: 210 40% 98%;
-		--muted: 217.2 32.6% 17.5%;
-		--muted-foreground: 215 20.2% 65.1%;
-		--accent: 160 84% 39%;
-		--accent-foreground: 210 40% 98%;
+		--background: 249 19% 10%;
+		--foreground: 270 36% 96%;
+		--card: 256 17% 14%;
+		--card-foreground: 270 36% 96%;
+		--popover: 256 17% 14%;
+		--popover-foreground: 270 36% 96%;
+		--primary: 255 100% 81%;
+		--primary-foreground: 249 19% 10%;
+		--secondary: 256 17% 14%;
+		--secondary-foreground: 270 36% 96%;
+		--muted: 256 17% 14%;
+		--muted-foreground: 264 13% 69%;
+		--accent: 255 100% 81%;
+		--accent-foreground: 249 19% 10%;
 		--destructive: 0 62.8% 30.6%;
 		--destructive-foreground: 210 40% 98%;
-		--border: 217.2 32.6% 17.5%;
-		--input: 217.2 32.6% 17.5%;
-		--ring: 160 84% 39%;
+		--border: 256 15% 25%;
+		--input: 256 15% 25%;
+		--ring: 255 100% 81%;
 	}
 }
 

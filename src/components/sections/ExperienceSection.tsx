@@ -25,7 +25,7 @@ const ExperienceCard = ({ exp, index, isExpanded, onToggle }: {
             <div
                 className={`relative glass rounded-2xl border transition-all duration-300 overflow-hidden ${
                     isExpanded
-                        ? "border-accent/30 shadow-[0_0_30px_rgba(16,185,129,0.08)]"
+                        ? "border-accent/30 shadow-[0_0_30px_rgba(118,86,214,0.08)]"
                         : "border-black/5 dark:border-white/5 hover:border-accent/20 hover:shadow-lg"
                 }`}
             >
@@ -78,7 +78,7 @@ const ExperienceCard = ({ exp, index, isExpanded, onToggle }: {
 
                         {/* Date badge & toggle */}
                         <div className="flex items-center gap-4 flex-shrink-0">
-                            <span className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-accent/10 text-accent font-mono text-xs font-medium">
+                            <span className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-accent/10 text-accent font-mono text-sm font-medium">
                                 <Calendar className="w-3.5 h-3.5" />
                                 {exp.years}
                             </span>
@@ -96,7 +96,7 @@ const ExperienceCard = ({ exp, index, isExpanded, onToggle }: {
                             {exp.skills.map((skill, idx) => (
                                 <span
                                     key={idx}
-                                    className="bg-secondary/60 border border-black/10 dark:border-white/10 px-2.5 py-0.5 rounded-full text-[11px] font-mono text-muted-foreground"
+                                    className="bg-secondary/60 border border-black/10 dark:border-white/10 px-2.5 py-0.5 rounded-full text-xs font-mono text-muted-foreground"
                                 >
                                     {skill}
                                 </span>
@@ -133,7 +133,7 @@ const ExperienceCard = ({ exp, index, isExpanded, onToggle }: {
                                                 (achievement, idx) => (
                                                     <li
                                                         key={idx}
-                                                        className="flex gap-3 text-sm text-foreground/80 leading-relaxed"
+                                                        className="flex gap-3 text-base text-foreground/80 leading-relaxed"
                                                     >
                                                         <span className="text-accent mt-0.5 flex-shrink-0">
                                                             ▹
@@ -179,7 +179,7 @@ const ExperienceCard = ({ exp, index, isExpanded, onToggle }: {
                                                             )}
                                                             <div className="flex flex-wrap gap-1.5 mt-2">
                                                                 {client.tools.map((tool, tIdx) => (
-                                                                    <span key={tIdx} className="bg-accent/10 border border-accent/20 px-2.5 py-0.5 rounded-full text-[11px] font-mono text-accent whitespace-nowrap">
+                                                                    <span key={tIdx} className="bg-accent/10 border border-accent/20 px-2.5 py-0.5 rounded-full text-xs font-mono text-accent whitespace-nowrap">
                                                                         {tool}
                                                                     </span>
                                                                 ))}
@@ -188,7 +188,7 @@ const ExperienceCard = ({ exp, index, isExpanded, onToggle }: {
                                                     </div>
                                                     <ul className="space-y-2 mt-4 md:ml-[72px]">
                                                         {client.description.map((desc, dIdx) => (
-                                                            <li key={dIdx} className="flex gap-3 text-sm text-foreground/80 leading-relaxed">
+                                                            <li key={dIdx} className="flex gap-3 text-base text-foreground/80 leading-relaxed">
                                                                 <span className="text-accent/60 mt-0.5 flex-shrink-0">
                                                                     ▹
                                                                 </span>
@@ -219,7 +219,7 @@ const ExperienceSection = () => {
 
 	return (
 		<section id="experience" className="py-24 relative scroll-mt-10">
-			<div className="container mx-auto px-4 md:px-8 max-w-4xl">
+			<div className="container mx-auto px-4 md:px-8 max-w-5xl">
 				<div className="mb-16 text-center">
 					<span className="text-accent font-mono tracking-wider uppercase text-sm mb-2 block">My Career Path</span>
 					<h2 className="text-4xl md:text-5xl font-bold font-sans">Professional Experience</h2>

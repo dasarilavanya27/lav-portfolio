@@ -23,7 +23,7 @@ const CertificationCard: React.FC<CertificationCardProps> = ({ certification }) 
 	const isStripe = issuer.includes("Stripe");
 
 	return (
-		<article className="glass flex h-full flex-col overflow-hidden rounded-2xl border border-black/5 transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_10px_30px_rgba(16,185,129,0.15)] dark:border-white/5">
+		<article className="glass flex h-full flex-col overflow-hidden rounded-2xl border border-black/5 transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_10px_30px_rgba(118,86,214,0.15)] dark:hover:shadow-[0_10px_30px_rgba(182,156,255,0.2)] dark:border-white/5">
 			<a
 				href={link}
 				target="_blank"
@@ -80,15 +80,15 @@ const CertificationCard: React.FC<CertificationCardProps> = ({ certification }) 
 						<a href={issuerLink} target="_blank" rel="noopener noreferrer" className="text-sm font-bold text-foreground hover:text-accent">
 							{issuer}
 						</a>
-						{issuedOn && <span className="text-xs text-muted-foreground">{issuedOn}</span>}
+						{issuedOn && <span className="text-sm text-muted-foreground">{issuedOn}</span>}
 					</div>
 				</div>
 
-				{description && <p className="mb-5 text-sm leading-relaxed text-muted-foreground">{description}</p>}
+				{description && <p className="mb-5 text-base leading-relaxed text-muted-foreground">{description}</p>}
 
 				<div className="mt-auto flex flex-wrap gap-2">
 					{skills.map((skill) => (
-						<span key={skill} className="rounded border border-accent/20 bg-accent/10 px-2.5 py-1 text-[11px] font-mono text-accent">
+						<span key={skill} className="rounded border border-accent/20 bg-accent/10 px-2.5 py-1 text-xs font-mono text-accent">
 							{skill}
 						</span>
 					))}

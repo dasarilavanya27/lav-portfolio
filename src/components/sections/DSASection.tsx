@@ -164,11 +164,11 @@ export default async function DSASection() {
 		<section id="dsa" className="py-24 relative bg-background">
 			<div className="container mx-auto px-4 md:px-8 max-w-[1200px]">
 				<div className="mb-12 text-center">
-					<span className="text-emerald-500 font-mono tracking-wider uppercase text-sm mb-2 flex items-center justify-center gap-2">
+					<span className="text-accent font-mono tracking-wider uppercase text-sm mb-2 flex items-center justify-center gap-2">
                         <SiLeetcode className="text-[#FFA116] text-xl" /> Problem Solving
                     </span>
 					<h2 className="text-3xl md:text-5xl font-bold font-sans text-foreground">Data Structures & Algorithms</h2>
-					<div className="w-16 h-1 bg-emerald-500 mx-auto mt-6 rounded-full" />
+					<div className="w-16 h-1 bg-accent mx-auto mt-6 rounded-full" />
 				</div>
 
                 {contest && (
@@ -177,7 +177,7 @@ export default async function DSASection() {
                         <div className="absolute inset-0 bg-white dark:bg-slate-900 border border-black/10 dark:border-white/10 rounded-[24px] transition-colors group-hover:border-transparent"></div>
                         {/* Running Border effect */}
                         <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500 overflow-hidden rounded-[24px]">
-                            <div className="absolute -inset-[30%] animate-[spin_4s_linear_infinite] bg-[conic-gradient(from_90deg_at_50%,#00000000_50%,#10b981_100%)]"></div>
+                            <div className="absolute -inset-[30%] animate-[spin_4s_linear_infinite] bg-[conic-gradient(from_90deg_at_50%,#00000000_50%,hsl(var(--accent))_100%)]"></div>
                         </div>
                         {/* Inner Masking */}
                         <div className="absolute inset-[1.5px] bg-white dark:bg-slate-900 rounded-[22.5px]"></div>
@@ -225,7 +225,7 @@ export default async function DSASection() {
                         <div className="absolute inset-0 bg-white dark:bg-slate-900 border border-black/10 dark:border-white/10 rounded-[24px] transition-colors group-hover:border-transparent"></div>
                         {/* Running Border effect */}
                         <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500 overflow-hidden rounded-[24px]">
-                            <div className="absolute -inset-[100%] animate-[spin_3s_linear_infinite] bg-[conic-gradient(from_90deg_at_50%,#00000000_50%,#10b981_100%)]"></div>
+                            <div className="absolute -inset-[100%] animate-[spin_3s_linear_infinite] bg-[conic-gradient(from_90deg_at_50%,#00000000_50%,hsl(var(--accent))_100%)]"></div>
                         </div>
                         {/* Inner Masking */}
                         <div className="absolute inset-[1.5px] bg-white dark:bg-slate-900 rounded-[22.5px]"></div>
@@ -234,7 +234,7 @@ export default async function DSASection() {
                         <div className="relative z-10 p-6 md:p-8 flex flex-col w-full h-full">
                         <div className="flex justify-between items-center mb-8">
                             <h3 className="text-xl font-semibold text-gray-800 dark:text-gray-100">Overview</h3>
-                            <a href={`https://leetcode.com/u/${username}/`} target="_blank" rel="noopener noreferrer" className="text-sm font-medium text-emerald-500 hover:text-emerald-600 transition-colors flex items-center gap-1">
+                            <a href={`https://leetcode.com/u/${username}/`} target="_blank" rel="noopener noreferrer" className="text-sm font-medium text-accent hover:text-accent-hover transition-colors flex items-center gap-1">
                                 View Profile <span className="rotate-45 block">↗</span>
                             </a>
                         </div>
@@ -272,7 +272,7 @@ export default async function DSASection() {
                                     <span className="text-[32px] font-bold text-gray-900 dark:text-white leading-none tracking-tight">{stats.totalSolved}</span>
                                     <span className="text-[13px] text-gray-500 dark:text-gray-400 font-medium mt-1">/{stats.totalQuestions}</span>
                                     <div className="flex items-center gap-1.5 mt-2">
-                                        <div className="w-2 h-2 rounded-full bg-emerald-500" />
+                                        <div className="w-2 h-2 rounded-full bg-accent" />
                                         <span className="text-[11px] text-gray-600 dark:text-gray-300 font-medium">Solved</span>
                                     </div>
                                 </div>
@@ -309,7 +309,7 @@ export default async function DSASection() {
                         <div className="absolute inset-0 bg-white dark:bg-slate-900 border border-black/10 dark:border-white/10 rounded-[24px] transition-colors group-hover:border-transparent"></div>
                         {/* Running Border effect */}
                         <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500 overflow-hidden rounded-[24px]">
-                            <div className="absolute -inset-[100%] animate-[spin_5s_linear_infinite] bg-[conic-gradient(from_90deg_at_50%,#00000000_50%,#10b981_100%)]"></div>
+                            <div className="absolute -inset-[100%] animate-[spin_5s_linear_infinite] bg-[conic-gradient(from_90deg_at_50%,#00000000_50%,hsl(var(--accent))_100%)]"></div>
                         </div>
                         {/* Inner Masking */}
                         <div className="absolute inset-[1.5px] bg-white dark:bg-slate-900 rounded-[22.5px]"></div>

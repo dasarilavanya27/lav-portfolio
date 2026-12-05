@@ -84,7 +84,7 @@ const SkillsSection = () => {
 
                                         {/* Running Border effect */}
                                         <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500 overflow-hidden rounded-2xl">
-                                            <div className="absolute -inset-[100%] animate-[spin_2s_linear_infinite] bg-[conic-gradient(from_90deg_at_50%_50%,#00000000_50%,#10b981_100%)]"></div>
+                                            <div className="absolute -inset-[100%] animate-[spin_2s_linear_infinite] bg-[conic-gradient(from_90deg_at_50%_50%,#00000000_50%,hsl(var(--accent))_100%)]"></div>
                                         </div>
 
                                         {/* Inner Masking */}
@@ -96,7 +96,7 @@ const SkillsSection = () => {
                                                 className="text-3xl md:text-4xl transition-transform duration-300 group-hover:scale-110"
                                             />
                                         </div>
-                                        <p className="relative z-10 mt-3 text-xs font-medium text-center text-muted-foreground group-hover:text-foreground transition-colors leading-tight">
+                                        <p className="relative z-10 mt-3 text-sm font-medium text-center text-muted-foreground group-hover:text-foreground transition-colors leading-tight">
                                             {skill.name}
                                         </p>
                                     </motion.div>

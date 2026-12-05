@@ -20,7 +20,7 @@ const ProjectCard = ({ project }: { project: TProject }) => {
 	} = project;
 
 	return (
-        <div className="glass overflow-hidden rounded-2xl transition-all duration-300 hover:-translate-y-2 hover:shadow-[0_10px_30px_rgba(16,185,129,0.15)] group h-full flex flex-col border border-black/5 dark:border-white/5">
+        <div className="glass overflow-hidden rounded-2xl shadow-md shadow-violet-900/5 transition-all duration-300 hover:-translate-y-2 hover:shadow-[0_10px_30px_rgba(118,86,214,0.18)] group h-full flex flex-col border border-violet-200/80 dark:border-white/10">
             <div className="relative h-64 w-full overflow-hidden">
                 {image ? (
                     <Image
@@ -34,15 +34,17 @@ const ProjectCard = ({ project }: { project: TProject }) => {
                     <div
                         role="img"
                         aria-label={`${title} project preview`}
-                        className="absolute inset-0 flex items-center justify-center bg-gradient-to-br from-emerald-500/30 via-slate-900 to-teal-400/20"
+                        className="absolute inset-0 flex items-center justify-center bg-gradient-to-br from-violet-200 via-[#f1eaff] to-purple-300 dark:from-violet-950/70 dark:via-[#211e2b] dark:to-purple-900/50"
                     >
-                        <span className="text-6xl font-bold tracking-tight text-white/80">
+                        <span className="text-6xl font-bold tracking-tight text-[#5b3caf] dark:text-violet-100">
                             {title.split(/[ –-]/)[0]}
                         </span>
                     </div>
                 )}
-                {/* Overlay for glassmorphism effect on hover */}
-                <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent opacity-60 group-hover:opacity-80 transition-opacity"></div>
+                {/* Keep image contrast on hover; the placeholder already has its own contrast. */}
+                {image && (
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent opacity-60 group-hover:opacity-80 transition-opacity"></div>
+                )}
 
                 {/* Float links on image top right */}
                 <div className="absolute top-4 right-4 flex gap-3 opacity-0 group-hover:opacity-100 transition-opacity duration-300 translate-y-2 group-hover:translate-y-0">
@@ -73,19 +75,19 @@ const ProjectCard = ({ project }: { project: TProject }) => {
                 <h3 className="text-2xl font-bold font-sans mb-3 text-foreground group-hover:text-accent transition-colors">
                     {title}
                 </h3>
-                <p className="text-muted-foreground mb-6 text-sm leading-relaxed">
+                <p className="text-muted-foreground mb-6 text-base leading-relaxed">
                     {description}
                 </p>
 
                 <div className="mb-6">
-                    <h4 className="text-sm font-semibold mb-3 tracking-wider text-foreground">
+                    <h4 className="text-base font-semibold mb-3 tracking-wider text-foreground">
                         KEY FEATURES
                     </h4>
                     <ul className="space-y-2">
                         {highlights.map((highlight, idx) => (
                             <li
                                 key={idx}
-                                className="flex gap-2 text-sm text-foreground/80 leading-tight"
+                                className="flex gap-2 text-base text-foreground/80 leading-relaxed"
                             >
                                 <span className="text-accent min-w-[10px]">
                                     ▹
@@ -100,7 +102,7 @@ const ProjectCard = ({ project }: { project: TProject }) => {
                     {technologies.map((tech, idx) => (
                         <span
                             key={idx}
-                            className="font-mono text-xs text-accent px-2 py-1 bg-accent/10 rounded border border-accent/20"
+                            className="font-mono text-sm text-accent px-2 py-1 bg-accent/10 rounded border border-accent/20"
                         >
                             {tech}
                         </span>

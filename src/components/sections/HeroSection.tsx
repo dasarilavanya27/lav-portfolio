@@ -25,8 +25,8 @@ const HeroSection = () => {
         >
             {/* Background Orbs */}
             <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-accent opacity-20 dark:opacity-10 rounded-full mix-blend-multiply filter blur-3xl animate-blob"></div>
-            <div className="absolute top-1/3 right-1/4 w-96 h-96 bg-emerald-300 opacity-20 dark:opacity-10 rounded-full mix-blend-multiply filter blur-3xl animate-blob animation-delay-2000"></div>
-            <div className="absolute -bottom-8 left-1/2 w-96 h-96 bg-teal-400 opacity-20 dark:opacity-10 rounded-full mix-blend-multiply filter blur-3xl animate-blob animation-delay-4000"></div>
+            <div className="absolute top-1/3 right-1/4 w-96 h-96 bg-violet-300 opacity-20 dark:opacity-10 rounded-full mix-blend-multiply filter blur-3xl animate-blob animation-delay-2000"></div>
+            <div className="absolute -bottom-8 left-1/2 w-96 h-96 bg-purple-300 opacity-20 dark:opacity-10 rounded-full mix-blend-multiply filter blur-3xl animate-blob animation-delay-4000"></div>
 
             <div className="container mx-auto px-6 md:px-8 relative z-10">
                 <div className="flex flex-col xl:flex-row items-center justify-between gap-12">
@@ -36,7 +36,7 @@ const HeroSection = () => {
                                 Hello, I&apos;m
                             </span>
                             <h1 className="h1 mt-2 mb-6">
-                                <span className="text-transparent bg-clip-text bg-gradient-to-r from-accent to-emerald-400">
+                                <span className="text-transparent bg-clip-text bg-gradient-to-r from-accent to-[#a58ce8] dark:to-[#d6c7ff]">
                                     {profile.name}
                                 </span>
                             </h1>
@@ -46,7 +46,7 @@ const HeroSection = () => {
                             initial={{ opacity: 0 }}
                             animate={{ opacity: 1 }}
                             transition={{ delay: 0.5, duration: 1 }}
-                            className="mb-6 min-h-[44px] text-xl font-bold text-accent sm:text-2xl md:text-3xl"
+                            className="mb-6 min-h-[44px] text-xl font-bold text-foreground sm:text-2xl md:text-3xl"
                         >
                             <TypeAnimation
                                 preRenderFirstString
@@ -78,7 +78,7 @@ const HeroSection = () => {
                                     key={metric.label}
                                     className={`px-5 py-4 sm:px-4 md:px-5 ${index > 0 ? "border-t border-black/10 dark:border-white/10 sm:border-l sm:border-t-0" : ""}`}
                                 >
-                                    <p className="text-2xl font-bold tracking-tight text-foreground md:text-3xl">
+                                    <p className={`whitespace-nowrap font-bold tracking-tight text-foreground ${metric.value.includes("→") ? "text-lg sm:text-xl md:text-2xl" : "text-2xl md:text-3xl"}`}>
                                         {metric.value}
                                     </p>
                                     <p className="mt-1 text-xs leading-relaxed text-muted-foreground md:text-sm">
@@ -108,7 +108,7 @@ const HeroSection = () => {
                                 >
                                     <Button
                                         size="lg"
-                                        className="w-full sm:w-auto flex items-center justify-center gap-2 bg-accent hover:bg-accent-hover text-white shadow-[0_0_20px_rgba(16,185,129,0.3)] hover:shadow-[0_0_30px_rgba(16,185,129,0.5)] transition-all rounded-full px-8 py-6 text-lg font-semibold"
+                                        className="w-full sm:w-auto flex items-center justify-center gap-2 bg-accent hover:bg-accent-hover text-white dark:text-[#17151f] dark:hover:bg-[#a88af5] shadow-[0_0_20px_rgba(118,86,214,0.18)] hover:shadow-[0_0_30px_rgba(118,86,214,0.32)] dark:shadow-[0_0_20px_rgba(182,156,255,0.24)] dark:hover:shadow-[0_0_30px_rgba(182,156,255,0.42)] transition-all rounded-full px-8 py-6 text-lg font-semibold"
                                     >
                                         <FaDownload className="mr-2 h-5 w-5" />
                                         RESUME
