@@ -4,6 +4,7 @@ import { Outfit } from "next/font/google";
 import "./globals.css";
 
 import Header from "@/components/Header";
+import PortfolioAssistant from "@/components/PortfolioAssistant";
 import { ThemeProvider } from "@/components/ThemeProvider";
 import ScrollProgress from "@/components/ui/ScrollProgress";
 import { SpeedInsights } from "@vercel/speed-insights/next";
@@ -101,6 +102,7 @@ export default function RootLayout({
                     <main className="flex-grow pt-[var(--ifm-navbar-height)]">
                         {children}
                     </main>
+                    <PortfolioAssistant />
                 </ThemeProvider>
                 <SpeedInsights />
                 <Analytics />
