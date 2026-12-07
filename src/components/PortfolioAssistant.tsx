@@ -1,10 +1,22 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { MessageCircle, Sparkles, X } from "lucide-react";
+import type { FormEvent } from "react";
+import { MessageCircle, Send, Sparkles, X } from "lucide-react";
 
 export default function PortfolioAssistant() {
 	const [isOpen, setIsOpen] = useState(false);
+	const [draft, setDraft] = useState("");
+	const [questions, setQuestions] = useState<string[]>([]);
+
+	const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
+		event.preventDefault();
+		const question = draft.trim();
+		if (!question) return;
+
+		setQuestions((current) => [...current, question]);
+		setDraft("");
+	};
 
 	useEffect(() => {
 		if (!isOpen) return;
@@ -66,23 +78,49 @@ export default function PortfolioAssistant() {
 								"What kind of work has she done?",
 								"What is Lavanya interested in building?",
 							].map((question) => (
-								<p
+								<button
+									type="button"
 									key={question}
-									className="w-fit max-w-full rounded-full border border-border px-3 py-2 text-xs text-muted-foreground"
+									onClick={() => setDraft(question)}
+									className="block w-fit max-w-full rounded-full border border-border px-3 py-2 text-left text-xs text-muted-foreground transition-colors hover:border-accent/50 hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
 								>
 									{question}
-								</p>
+								</button>
 							))}
 						</div>
 
-						<div className="rounded-xl border border-accent/20 bg-accent/5 px-3 py-2.5 text-xs leading-relaxed text-muted-foreground">
-							The chat interface is ready. AI answers will be connected in the next step.
-						</div>
+						{questions.length > 0 && (
+							<div className="space-y-3" aria-live="polite">
+								{questions.map((question, index) => (
+									<div key={`${question}-${index}`} className="space-y-2">
+										<p className="ml-auto w-fit max-w-[90%] rounded-2xl rounded-br-sm bg-accent px-4 py-3 text-sm text-white">
+											{question}
+										</p>
+										<p className="rounded-xl border border-accent/20 bg-accent/5 px-3 py-2 text-xs text-muted-foreground">
+											AI replies will be available in the next step.
+										</p>
+									</div>
+								))}
+							</div>
+						)}
 
-						<div className="flex items-center gap-2 rounded-2xl border border-input bg-background px-4 py-3 text-sm text-muted-foreground/70">
-							<span className="flex-1">Ask about Lavanya&apos;s work…</span>
-							<Sparkles aria-hidden="true" size={17} className="text-accent/60" />
-						</div>
+						<form onSubmit={handleSubmit} className="flex items-center gap-2 rounded-2xl border border-input bg-background px-4 py-2 focus-within:ring-2 focus-within:ring-accent/50">
+							<input
+								value={draft}
+								onChange={(event) => setDraft(event.target.value)}
+								placeholder="Ask about Lavanya&apos;s work…"
+								aria-label="Ask a question about Lavanya"
+								className="min-w-0 flex-1 bg-transparent py-1 text-sm text-foreground outline-none placeholder:text-muted-foreground/70"
+							/>
+							<button
+								type="submit"
+								disabled={!draft.trim()}
+								aria-label="Send question"
+								className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-accent transition-colors hover:bg-accent/10 disabled:cursor-not-allowed disabled:opacity-40"
+							>
+								<Send aria-hidden="true" size={17} />
+							</button>
+						</form>
 					</div>
 				</section>
 			)}
