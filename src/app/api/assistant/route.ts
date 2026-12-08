@@ -19,17 +19,38 @@ const requestSchema = z.object({
 const RATE_WINDOW_MS = 60_000;
 const MAX_REQUESTS_PER_WINDOW = 10;
 const MAX_AI_QUESTIONS_PER_DAY = 5;
-// Best-effort throttle per server instance; use shared storage if traffic grows.
+// In-memory fallback is best effort: Vercel instances can have separate lifetimes.
 const requestLog = new Map<string, number[]>();
+const dailyAiRequestLog = new Map<string, { count: number; expiresAt: number }>();
+
+function consumeInMemoryDailyAiQuestion(visitorHash: string, day: string, now: Date) {
+	const key = `${day}:${visitorHash}`;
+	const expiresAt = Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate() + 1);
+	const current = dailyAiRequestLog.get(key);
+	const count = current && current.expiresAt > now.getTime() ? current.count + 1 : 1;
+	dailyAiRequestLog.set(key, { count, expiresAt });
+
+	if (dailyAiRequestLog.size > 1_000) {
+		for (const [visitor, entry] of dailyAiRequestLog) {
+			if (entry.expiresAt <= now.getTime()) dailyAiRequestLog.delete(visitor);
+		}
+	}
+	return count;
+}
 
 async function consumeDailyAiQuestion(ipAddress: string, now: Date) {
-	const redisUrl = process.env.UPSTASH_REDIS_REST_URL;
-	const redisToken = process.env.UPSTASH_REDIS_REST_TOKEN;
-	const hashSecret = process.env.ASSISTANT_RATE_LIMIT_SALT;
-	if (!redisUrl || !redisToken || !hashSecret) return null;
+	const apiKey = process.env.OPENAI_API_KEY;
+	const hashSecret = process.env.ASSISTANT_RATE_LIMIT_SALT || apiKey;
+	if (!hashSecret) return null;
 
 	const visitorHash = createHmac("sha256", hashSecret).update(ipAddress).digest("hex");
 	const day = now.toISOString().slice(0, 10);
+	const redisUrl = process.env.UPSTASH_REDIS_REST_URL;
+	const redisToken = process.env.UPSTASH_REDIS_REST_TOKEN;
+	if (!redisUrl || !redisToken) {
+		return consumeInMemoryDailyAiQuestion(visitorHash, day, now);
+	}
+
 	const secondsUntilUtcMidnight = Math.ceil(
 		(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate() + 1) - now.getTime()) / 1000,
 	);
@@ -46,13 +67,15 @@ async function consumeDailyAiQuestion(ipAddress: string, now: Date) {
 			body: JSON.stringify(["EVAL", script, "1", key, String(secondsUntilUtcMidnight)]),
 			signal: AbortSignal.timeout(3_000),
 		});
-		if (!response.ok) return null;
+		if (!response.ok) return consumeInMemoryDailyAiQuestion(visitorHash, day, now);
 
 		const result = (await response.json()) as { result?: number; error?: string };
-		if (result.error || typeof result.result !== "number") return null;
+		if (result.error || typeof result.result !== "number") {
+			return consumeInMemoryDailyAiQuestion(visitorHash, day, now);
+		}
 		return result.result;
 	} catch {
-		return null;
+		return consumeInMemoryDailyAiQuestion(visitorHash, day, now);
 	}
 }
 
@@ -112,18 +135,13 @@ export async function POST(request: Request) {
 	}
 
 	const ipAddress = request.headers.get("x-forwarded-for")?.split(",")[0]?.trim()
-		|| request.headers.get("x-real-ip")?.trim();
-	if (!ipAddress) {
-		return NextResponse.json(
-			{ error: "AI answers are temporarily unavailable. Please try one of the suggested questions." },
-			{ status: 503 },
-		);
-	}
+		|| request.headers.get("x-real-ip")?.trim()
+		|| "unknown";
 
 	const dailyAiQuestions = await consumeDailyAiQuestion(ipAddress, new Date());
 	if (dailyAiQuestions === null) {
 		return NextResponse.json(
-			{ error: "AI answers are temporarily unavailable. Please try one of the suggested questions." },
+			{ error: "AI answers are not configured right now. Please try one of the suggested questions." },
 			{ status: 503 },
 		);
 	}
