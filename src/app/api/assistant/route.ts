@@ -31,9 +31,9 @@ function consumeInMemoryDailyAiQuestion(visitorHash: string, day: string, now: D
 	dailyAiRequestLog.set(key, { count, expiresAt });
 
 	if (dailyAiRequestLog.size > 1_000) {
-		for (const [visitor, entry] of dailyAiRequestLog) {
+		dailyAiRequestLog.forEach((entry, visitor) => {
 			if (entry.expiresAt <= now.getTime()) dailyAiRequestLog.delete(visitor);
-		}
+		});
 	}
 	return count;
 }
@@ -92,11 +92,11 @@ function isRateLimited(key: string, now: number) {
 	recentRequests.push(now);
 	requestLog.set(key, recentRequests);
 	if (requestLog.size > 1_000) {
-		for (const [client, timestamps] of requestLog) {
+		requestLog.forEach((timestamps, client) => {
 			if (timestamps.every((timestamp) => now - timestamp >= RATE_WINDOW_MS)) {
 				requestLog.delete(client);
 			}
-		}
+		});
 	}
 	return false;
 }

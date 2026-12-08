@@ -104,7 +104,7 @@ export function findPresetAnswer(question: string): string | null {
 
 				const triggerTokens = tokens(trigger);
 				if (triggerTokens.size === 0) return 0;
-				const overlap = [...triggerTokens].filter((token) => questionTokens.has(token)).length;
+				const overlap = Array.from(triggerTokens).filter((token) => questionTokens.has(token)).length;
 				return (2 * overlap) / (questionTokens.size + triggerTokens.size);
 			}));
 			return { preset, score };
