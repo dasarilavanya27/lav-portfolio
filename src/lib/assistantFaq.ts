@@ -28,8 +28,12 @@ const presets: Preset[] = [
 		answer: `${profile.name} is a ${profile.title} at ${engineerRole?.company ?? "Everest Engineering"}, based in ${profile.location}. ${profile.summary}`,
 	},
 	{
-		triggers: ["what is lavanya interested in building", "what areas does she work in", "what kind of products does she build"],
+		triggers: ["what is lavanya interested in building", "what areas does she work in", "what kind of products does she build", "what technologies is lavanya curious about", "what is lavanya interested in", "what topics is she interested in"],
 		answer: `Her portfolio highlights full-stack products and AI-assisted tools, including secure publishing integrations, real-time delivery systems, and candidate screening. ${profile.summary}`,
+	},
+	{
+		triggers: ["what are lavanyas hobbies", "what are her hobbies", "what does lavanya enjoy doing in her free time", "what does she do outside work", "what are lavanyas personal interests"],
+		answer: "Lavanya hasn't listed specific hobbies or free-time activities in her portfolio. Her professional interests include full-stack product development and AI-assisted tools for practical problems like secure publishing, real-time delivery, and candidate screening.",
 	},
 	{
 		triggers: ["tell me about her experience", "what experience does lavanya have", "what kind of work has she done", "professional background", "work experience", "where does she work"],

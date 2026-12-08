@@ -129,7 +129,7 @@ export async function POST(request: Request) {
 	const apiKey = process.env.OPENAI_API_KEY;
 	if (!apiKey) {
 		return NextResponse.json({
-			answer: "I don't have a prepared answer for that yet. Try asking about Lavanya's experience, Canva, Liively, ReadyTech, the Connect project, skills, education, or certifications.",
+			answer: "I don't have a prepared answer for that yet. Try asking about Lavanya's experience, skills, education, certifications or her interests.",
 			source: "fallback",
 		});
 	}
