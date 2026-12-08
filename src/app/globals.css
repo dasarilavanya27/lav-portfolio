@@ -17,6 +17,30 @@
 	}
 }
 
+.assistant-scroll-area {
+	overflow-y: auto;
+	overscroll-behavior: contain;
+	scrollbar-color: hsl(var(--accent)) transparent;
+	scrollbar-width: thin;
+}
+
+.assistant-panel {
+	max-height: min(42rem, calc(100dvh - 7rem));
+}
+
+.assistant-scroll-area::-webkit-scrollbar {
+	width: 6px;
+}
+
+.assistant-scroll-area::-webkit-scrollbar-track {
+	background: transparent;
+}
+
+.assistant-scroll-area::-webkit-scrollbar-thumb {
+	background: hsl(var(--accent) / 0.55);
+	border-radius: 999px;
+}
+
 @layer utilities {
 	.text-balance {
 		text-wrap: balance;
