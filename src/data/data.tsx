@@ -176,6 +176,20 @@ export const projectsData: TProject[] = [
 			"GitHub Actions CI/CD with Jest automates build and deployment.",
 		],
 	},
+	{
+		title: "Discover Lavanya",
+		description:
+			"An interactive AI guide that helps visitors explore my experience and projects. It answers common questions from curated FAQs, then uses OpenAI for custom questions grounded in portfolio information.",
+		image: "",
+		technologies: ["Next.js", "React", "TypeScript", "OpenAI Responses API"],
+		github: "https://github.com/dasarilavanya27/lavanya-portfolio",
+		live: "https://lavanya-dasari.vercel.app",
+		highlights: [
+			"Answers visitors’ questions about Lavanya’s experience, projects, skills, education, certifications, and interests.",
+			"Custom AI answers stay grounded in the portfolio profile.",
+			"Daily custom-question limits help control API usage, with optional Redis-backed counting.",
+		],
+	},
 ];
 
 const skill = (name: string, icon: string) => ({ name, icon });
